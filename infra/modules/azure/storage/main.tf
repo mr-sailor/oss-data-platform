@@ -8,6 +8,9 @@ resource "azurerm_storage_account" "sa" {
   location                 = var.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
+  lifecycle {
+    prevent_destroy = true
+  }
 
   #   tags = var.tags
 }
@@ -16,4 +19,7 @@ resource "azurerm_storage_container" "sa_container" {
   name                  = "sa-container-${local.resource_name_suffix}"
   storage_account_id    = azurerm_storage_account.sa.id
   container_access_type = "private"
+  lifecycle {
+    prevent_destroy = true
+  }
 }
