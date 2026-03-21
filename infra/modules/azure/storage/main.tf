@@ -1,5 +1,5 @@
 locals {
-  resource_name_suffix =  "${lower(var.project_name)}${lower(var.env)}"
+  resource_name_suffix = "${lower(var.project_name)}${lower(var.env)}"
 }
 
 resource "azurerm_storage_account" "sa" {
@@ -9,7 +9,7 @@ resource "azurerm_storage_account" "sa" {
   account_tier             = "Standard"
   account_replication_type = "LRS"
 
-#   tags = var.tags
+  #   tags = var.tags
 }
 
 resource "azurerm_storage_container" "sa_container" {

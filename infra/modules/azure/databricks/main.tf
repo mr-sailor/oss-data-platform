@@ -1,5 +1,5 @@
 locals {
-  resource_name_suffix =  "${lower(var.project_name)}-${lower(var.env)}"
+  resource_name_suffix = "${lower(var.project_name)}-${lower(var.env)}"
 }
 
 
@@ -11,17 +11,17 @@ resource "azurerm_databricks_workspace" "dbx" {
   sku                         = "premium"
 
   custom_parameters {
-    virtual_network_id  = var.virtual_network_id
-    public_subnet_name  = var.public_subnet_name
-    private_subnet_name = var.private_subnet_name
+    virtual_network_id                                   = var.virtual_network_id
+    public_subnet_name                                   = var.public_subnet_name
+    private_subnet_name                                  = var.private_subnet_name
     public_subnet_network_security_group_association_id  = var.public_subnet_network_security_group_association_id
     private_subnet_network_security_group_association_id = var.private_subnet_network_security_group_association_id
   }
-#   # We need this, otherwise destroy doesn't cleanup things correctly
-#   depends_on = [
-#     azurerm_subnet_network_security_group_association.pubsub_sg_dbx_association,
-#     azurerm_subnet_network_security_group_association.privsub_sg_dbx_association
-#   ]
-    # depends_on = var.depends_on
+  #   # We need this, otherwise destroy doesn't cleanup things correctly
+  #   depends_on = [
+  #     azurerm_subnet_network_security_group_association.pubsub_sg_dbx_association,
+  #     azurerm_subnet_network_security_group_association.privsub_sg_dbx_association
+  #   ]
+  # depends_on = var.depends_on
 }
 

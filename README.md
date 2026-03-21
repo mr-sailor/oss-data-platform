@@ -124,3 +124,11 @@ terraform destroy \
   - `infra/envs/prod.tfvars`
 
 Keep shared values in `global.tfvars` and environment-specific overrides in `envs/*.tfvars`.
+
+### Terraform Formatting
+
+Format Terraform files using:
+
+```sh
+terraform fmt -recursive
+```

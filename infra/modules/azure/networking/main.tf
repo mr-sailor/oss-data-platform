@@ -1,5 +1,5 @@
 locals {
-  resource_name_suffix =  "${lower(var.project_name)}-${lower(var.env)}"
+  resource_name_suffix = "${lower(var.project_name)}-${lower(var.env)}"
 }
 
 resource "azurerm_resource_group" "rg" {
@@ -8,10 +8,10 @@ resource "azurerm_resource_group" "rg" {
 }
 
 resource "azurerm_virtual_network" "vnet" {
-  name                 = "vnet-${local.resource_name_suffix}"
-  location             = azurerm_resource_group.rg.location
-  resource_group_name  = azurerm_resource_group.rg.name
-  address_space        = [var.cidr]
+  name                = "vnet-${local.resource_name_suffix}"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  address_space       = [var.cidr]
 }
 
 resource "azurerm_network_security_group" "nsg_dbx" {
@@ -22,10 +22,10 @@ resource "azurerm_network_security_group" "nsg_dbx" {
 
 
 resource "azurerm_subnet" "subnet_pub_dbx" {
-  name                  = "sub-pub-${local.resource_name_suffix}"
-  resource_group_name   = azurerm_resource_group.rg.name
-  virtual_network_name  = azurerm_virtual_network.vnet.name
-  address_prefixes      = [cidrsubnet(var.cidr, 3, 0)]
+  name                 = "sub-pub-${local.resource_name_suffix}"
+  resource_group_name  = azurerm_resource_group.rg.name
+  virtual_network_name = azurerm_virtual_network.vnet.name
+  address_prefixes     = [cidrsubnet(var.cidr, 3, 0)]
   # https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subnet
 
   delegation {
@@ -35,7 +35,7 @@ resource "azurerm_subnet" "subnet_pub_dbx" {
       actions = [
         "Microsoft.Network/virtualNetworks/subnets/join/action",
         "Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action",
-        "Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action"]
+      "Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action"]
     }
   }
 }
@@ -60,7 +60,7 @@ resource "azurerm_subnet" "subnet_priv_dbx" {
       actions = [
         "Microsoft.Network/virtualNetworks/subnets/join/action",
         "Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action",
-        "Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action"]
+      "Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action"]
     }
   }
 }

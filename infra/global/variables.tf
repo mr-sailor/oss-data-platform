@@ -7,5 +7,5 @@ variable "location" {
 }
 
 variable "cidr" {
-  type        = string
+  type = string
 }
